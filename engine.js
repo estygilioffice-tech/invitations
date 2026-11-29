@@ -50,6 +50,13 @@ window.EGEngine = (function(EG){
   };
 
   function styleOf(id){ return EG.styles[id]; }
+  // style colors, with the background's own colors on top (blue / pink versions)
+  function styleFor(id, bgKey){
+    const st = EG.styles[id], bg = EG.backgrounds[bgKey];
+    return (bg && bg.colors) ? Object.assign({}, st, { colors:Object.assign({}, st.colors, bg.colors) }) : st;
+  }
+  const VEIL = [247,240,228];
+  const veilRGB = bg => Array.isArray(bg.veil) ? bg.veil : VEIL;
   function stackOf(name){ return EG.fontStacks[name] || "Georgia, serif"; }
 
   function applyLine(el, roleName, st, style, lang, scale, size){
@@ -73,7 +80,7 @@ window.EGEngine = (function(EG){
   }
 
   function renderOnce(box, styleId, bgKey, d, lang, opts, fac){
-    const style = styleOf(styleId), cat = EG.categories[style.category], bg = EG.backgrounds[bgKey], Z = bg.zone;
+    const style = styleFor(styleId, bgKey), cat = EG.categories[style.category], bg = EG.backgrounds[bgKey], Z = bg.zone;
     box.innerHTML = "";
     const img = document.createElement("img"); img.className = "eg-bg"; img.alt = ""; img.src = (opts.base||"") + bg.file; img.crossOrigin = "anonymous";
     img.style.cssText = "position:absolute;inset:0;width:100%;height:100%;object-fit:cover";
@@ -82,7 +89,7 @@ window.EGEngine = (function(EG){
     if (bg.veil){
       const v = document.createElement("div");
       v.style.cssText = `position:absolute;left:${Z.axis-Z.width/2-12}%;width:${Z.width+24}%;top:${Z.top-6}%;height:${Z.bottom-Z.top+12}%;`+
-        "background:radial-gradient(closest-side, rgba(247,240,228,.86) 55%, rgba(247,240,228,.55) 78%, rgba(247,240,228,0) 100%);pointer-events:none";
+        `background:radial-gradient(closest-side, rgba(${veilRGB(bg)},.86) 55%, rgba(${veilRGB(bg)},.55) 78%, rgba(${veilRGB(bg)},0) 100%);pointer-events:none`;
       box.appendChild(v);
     }
     const block = document.createElement("div");
@@ -148,7 +155,7 @@ window.EGEngine = (function(EG){
       const wm = document.createElement("div");
       wm.style.cssText = "position:absolute;inset:0;display:grid;place-items:center;pointer-events:none";
       const s = document.createElement("span"); s.textContent = "ESTI & GILI PREVIEW";
-      s.style.cssText = `transform:rotate(-28deg);font:600 ${W*0.046}px Arial,sans-serif;letter-spacing:.3em;color:rgba(80,70,55,.16);white-space:nowrap;direction:ltr`;
+      s.style.cssText = `transform:rotate(-28deg);font:600 ${W*0.046}px Arial,sans-serif;letter-spacing:.3em;color:${style.dark ? "rgba(255,250,240,.16)" : "rgba(80,70,55,.16)"};white-space:nowrap;direction:ltr`;
       wm.appendChild(s); box.appendChild(wm);
     }
     return { problems, lineEls, block, overflow: bh > zoneH + 1 };
@@ -210,7 +217,7 @@ window.EGEngine = (function(EG){
   const hexLum = h => lum(parseInt(h.slice(1,3),16), parseInt(h.slice(3,5),16), parseInt(h.slice(5,7),16));
   const ratio = (a,b) => (Math.max(a,b)+0.05)/(Math.min(a,b)+0.05);
   async function measure(box, res, styleId, bgKey, base){
-    const style = styleOf(styleId), bg = EG.backgrounds[bgKey];
+    const style = styleFor(styleId, bgKey), bg = EG.backgrounds[bgKey];
     const out = { contrast:null, busy:0, centered:true, edges:true, overflow:res.overflow, cut:Object.keys(res.problems).length>0 };
     const ir = box.getBoundingClientRect(), br = res.block.getBoundingClientRect();
     const axisPx = ir.left + bg.zone.axis/100*ir.width;
@@ -218,7 +225,7 @@ window.EGEngine = (function(EG){
     for (const el of res.lineEls){ const r = ink(el); if (Math.abs((r.left+r.right)/2 - axisPx) > ir.width*0.006) out.centered = false; }
     if (br.left-ir.left < ir.width*0.06-1 || ir.right-br.right < ir.width*0.06-1 || br.top-ir.top < ir.height*0.08-1 || ir.bottom-br.bottom < ir.height*0.08-1) out.edges = false;
     const data = await bgPixels(bgKey, base); if (!data) return out;
-    let worst = 99, busy = 0; const a = bg.veil ? 0.75 : 0, vc = [247,240,228];
+    let worst = 99, busy = 0; const a = bg.veil ? 0.75 : 0, vc = veilRGB(bg);
     for (const el of res.lineEls){
       const tl = hexLum(style.colors[EG.lines[el.dataset.s].color]), r = ink(el);
       const x0 = Math.max(0, Math.floor((r.left-ir.left)/ir.width*data.w)), x1 = Math.min(data.w, Math.ceil((r.right-ir.left)/ir.width*data.w));

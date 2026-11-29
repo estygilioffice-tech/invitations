@@ -14,7 +14,37 @@ window.EG = (function(){
     chateau:   { he:"האחוזה",   en:"The Château",   file:"bg/chateau.jpg",   zone:{ axis:50, width:74, top:9,  bottom:53 } },
     como:      { he:"אגם ווילה", en:"Lakeside Villa", file:"bg/como.jpg",      zone:{ axis:57, width:62, top:10, bottom:54 } },
     jerusalem: { he:"ירושלים",   en:"Jerusalem",     file:"bg/jerusalem.jpg", zone:{ axis:46, width:56, top:10, bottom:56 } },
-    tuscany:   { he:"כרם",       en:"Vineyard",      file:"bg/tuscany.jpg",   zone:{ axis:60, width:58, top:13, bottom:57 }, veil:true }
+    tuscany:   { he:"כרם",       en:"Vineyard",      file:"bg/tuscany.jpg",   zone:{ axis:60, width:58, top:13, bottom:57 }, veil:true },
+
+    // ---- pilot, 29.11.2026: chosen from the 52 MASTER backgrounds (MASTER files stay private) ----
+    // optional per-background colors override the style colors (used for blue / pink versions)
+    "wed-classic-gold":     { he:"מסגרת זהב",  en:"Gold frame",    file:"bg/wed-classic-gold.jpg",     zone:{ axis:50, width:68, top:16, bottom:84 } },
+    "wed-classic-vellum":   { he:"נייר פרגמנט", en:"Vellum",        file:"bg/wed-classic-vellum.jpg",   zone:{ axis:50, width:76, top:10, bottom:56 } },
+    "wed-floral-roses":     { he:"ורדים וזית",  en:"Roses & olive", file:"bg/wed-floral-roses.jpg",     zone:{ axis:50, width:78, top:10, bottom:59 } },
+    "wed-floral-hydrangea": { he:"הידרנגאה",   en:"Hydrangea",     file:"bg/wed-floral-hydrangea.jpg", zone:{ axis:50, width:78, top:10, bottom:59 } },
+    "wed-arch-desert":      { he:"שקיעה במדבר", en:"Desert dusk",   file:"bg/wed-arch-desert.jpg",      zone:{ axis:50, width:72, top:14, bottom:62 } },
+    "bm-jlm-walls":   { he:"חומות העיר",  en:"City walls",   file:"bg/bm-jlm-walls.jpg",   zone:{ axis:50, width:80, top:10, bottom:58 }, veil:[250,226,200] },
+    "bm-jlm-alley":   { he:"סמטה",       en:"Stone alley",  file:"bg/bm-jlm-alley.jpg",   zone:{ axis:50, width:80, top:10, bottom:52 } },
+    "bm-festive-gold":  { he:"זהב ושמנת",  en:"Gold & cream", file:"bg/bm-festive-gold.jpg",  zone:{ axis:54, width:72, top:10, bottom:50 } },
+    "bm-festive-navy":  { he:"כחול וכסף",  en:"Navy & silver", file:"bg/bm-festive-navy.jpg", zone:{ axis:55, width:70, top:10, bottom:48 },
+                          colors:{ primary:"#1B2A52", accent:"#2E4C8C", secondary:"#34456B" } },
+    "bm-festive-blush": { he:"ורוד וזהב",  en:"Blush & gold", file:"bg/bm-festive-blush.jpg", zone:{ axis:55, width:70, top:10, bottom:48 },
+                          colors:{ primary:"#4A2A2C", accent:"#8C4A52", secondary:"#6A4446" } },
+    "bd-sunset-vineyard": { he:"כרם בשקיעה", en:"Vineyard", file:"bg/bd-sunset-vineyard.jpg", zone:{ axis:50, width:80, top:10, bottom:60 } },
+    "bd-sunset-table":    { he:"שולחן תחת הזית", en:"Olive-tree table", file:"bg/bd-sunset-table.jpg", zone:{ axis:50, width:80, top:10, bottom:54 } },
+    "bd-glam-cheers":  { he:"לחיים",  en:"Cheers",  file:"bg/bd-glam-cheers.jpg",  zone:{ axis:50, width:80, top:10, bottom:50 } },
+    "bd-glam-sparkle": { he:"נצנצים", en:"Sparkle", file:"bg/bd-glam-sparkle.jpg", zone:{ axis:50, width:80, top:10, bottom:61 } },
+    "bd-kids-circus":   { he:"קרקס",    en:"Circus",   file:"bg/bd-kids-circus.jpg",   zone:{ axis:50, width:80, top:10, bottom:58 } },
+    "bd-kids-balloons": { he:"כדורים פורחים", en:"Hot-air balloons", file:"bg/bd-kids-balloons.jpg", zone:{ axis:50, width:80, top:10, bottom:57 } },
+    "br-soft-sky-blue": { he:"שמיים בתכלת", en:"Sky, blue", file:"bg/br-soft-sky-blue.jpg", zone:{ axis:50, width:80, top:10, bottom:56 } },
+    "br-soft-sky-pink": { he:"שמיים בוורוד", en:"Sky, pink", file:"bg/br-soft-sky-pink.jpg", zone:{ axis:50, width:80, top:10, bottom:56 },
+                          colors:{ primary:"#4E2230", accent:"#7E2F48", secondary:"#5E3440" } },
+    "br-pastel-balloons-blue": { he:"כדורים בתכלת", en:"Balloons, blue", file:"bg/br-pastel-balloons-blue.jpg", zone:{ axis:50, width:80, top:10, bottom:49 } },
+    "br-pastel-balloons-pink": { he:"כדורים בוורוד", en:"Balloons, pink", file:"bg/br-pastel-balloons-pink.jpg", zone:{ axis:50, width:80, top:10, bottom:49 },
+                          colors:{ primary:"#5A2E38", accent:"#A0495E", secondary:"#6E4A52" } },
+    "br-trad-pomegranate-blue": { he:"רימונים בתכלת", en:"Pomegranates, blue", file:"bg/br-trad-pomegranate-blue.jpg", zone:{ axis:50, width:80, top:10, bottom:55 } },
+    "br-trad-pomegranate-pink": { he:"רימונים בוורוד", en:"Pomegranates, pink", file:"bg/br-trad-pomegranate-pink.jpg", zone:{ axis:50, width:80, top:10, bottom:55 },
+                          colors:{ primary:"#4E2A30", accent:"#9A3F4E", secondary:"#66464B" } }
   };
 
   // ---------------- shared helpers for wording ----------------
@@ -231,46 +261,96 @@ window.EG = (function(){
       weights:{ he:{ hero:400, text:400 }, en:{ hero:300, text:400 } },
       colors: watercolorColors
     },
-    "wed-minimal": {
-      category:"wedding", he:"מינימליסטי", en:"Minimal", status:"soon",
-      blurb:"נייר נקי, קו דק וטיפוגרפיה גדולה", backgrounds:[]
+    "wed-classic": {
+      category:"wedding", he:"קלאסי", en:"Classic", status:"ready",
+      blurb:"נייר כותנה, מסגרת זהב דקה וטיפוגרפיה נקייה",
+      backgrounds:["wed-classic-gold","wed-classic-vellum"],
+      fonts:{ he:{ hero:"Bellefair", text:"Frank Ruhl Libre" }, en:{ hero:"Cormorant Garamond", text:"Cormorant Garamond" }, amp:"Pinyon Script" },
+      weights:{ he:{ hero:400, text:400 }, en:{ hero:400, text:400 } },
+      colors:{ primary:"#3A332A", accent:"#8A6A2E", secondary:"#5E5446" }
+    },
+    "wed-floral": {
+      category:"wedding", he:"פרחים", en:"Floral", status:"ready",
+      blurb:"פרחים בצבעי מים בתחתית, והרבה אוויר לבן",
+      backgrounds:["wed-floral-roses","wed-floral-hydrangea"],
+      fonts:{ he:{ hero:"Frank Ruhl Libre", text:"Assistant" }, en:{ hero:"Cormorant Garamond", text:"Cormorant Garamond" }, amp:"Pinyon Script" },
+      weights:{ he:{ hero:400, text:400 }, en:{ hero:400, text:400 } },
+      colors:{ primary:"#2F3A2C", accent:"#7A5A3A", secondary:"#4C5A45" }
+    },
+    "wed-arch": {
+      category:"wedding", he:"קשת ים תיכונית", en:"Mediterranean Arch", status:"ready",
+      blurb:"קשת בשקיעה מדברית, בקו מודרני וחם",
+      backgrounds:["wed-arch-desert"],
+      fonts:{ he:{ hero:"Bellefair", text:"Heebo" }, en:{ hero:"Bodoni Moda", text:"Cormorant Garamond" }, amp:"Pinyon Script" },
+      weights:{ he:{ hero:400, text:400 }, en:{ hero:400, text:500 } },
+      colors:{ primary:"#43281C", accent:"#8E3F22", secondary:"#5E4232" }
     },
     "bm-jerusalem": {
-      category:"barbat", he:"ירושלים של זהב", en:"Golden Jerusalem", status:"demo",
-      blurb:"ירושלים בצבעי מים, בנוסח מסורתי וחגיגי",
-      backgrounds:["jerusalem","chateau"],
-      fonts:{ he:{ hero:"Bona Nova", text:"Frank Ruhl Libre" }, en:{ hero:"Cinzel", text:"Cormorant Garamond" } },
-      weights:{ he:{ hero:700, text:400 }, en:{ hero:500, text:400 } },
-      colors: watercolorColors
+      category:"barbat", he:"ירושלים של זהב", en:"Golden Jerusalem", status:"ready",
+      blurb:"חומות העיר העתיקה באור של שעת זהב, בנוסח מסורתי וחגיגי",
+      backgrounds:["bm-jlm-walls","bm-jlm-alley"],
+      fonts:{ he:{ hero:"Frank Ruhl Libre", text:"David Libre" }, en:{ hero:"Cinzel", text:"Cormorant Garamond" } },
+      weights:{ he:{ hero:700, text:400 }, en:{ hero:500, text:500 } },
+      colors:{ primary:"#3E2416", accent:"#7A2E1C", secondary:"#4E3322" }
     },
-    "bm-modern": {
-      category:"barbat", he:"מודרני", en:"Modern", status:"soon",
-      blurb:"צבעים עזים וכותרת חזקה", backgrounds:[]
+    "bm-festive": {
+      category:"barbat", he:"חגיגי עם בלונים", en:"Festive Balloons", status:"ready",
+      blurb:"שרשרת בלונים מטאליים על רקע נקי, בשלושה צבעים",
+      backgrounds:["bm-festive-gold","bm-festive-navy","bm-festive-blush"],
+      fonts:{ he:{ hero:"Suez One", text:"Assistant" }, en:{ hero:"Cinzel", text:"Cormorant Garamond" } },
+      weights:{ he:{ hero:400, text:400 }, en:{ hero:500, text:500 } },
+      colors:{ primary:"#3A2E1E", accent:"#7E5E26", secondary:"#5A4A34" }
     },
     "bd-sunset": {
-      category:"birthday", he:"שקיעה בכרם", en:"Vineyard Sunset", status:"demo",
+      category:"birthday", he:"שקיעה בכרם", en:"Vineyard Sunset", status:"ready",
       blurb:"ערב חגיגי בצבעי שקיעה, לימי הולדת של מבוגרים",
-      backgrounds:["tuscany","como"],
+      backgrounds:["bd-sunset-vineyard","bd-sunset-table"],
       fonts:{ he:{ hero:"Bellefair", text:"Assistant" }, en:{ hero:"Italiana", text:"Cormorant Garamond" } },
-      weights:{ he:{ hero:400, text:400 }, en:{ hero:400, text:500 } },
+      weights:{ he:{ hero:400, text:500 }, en:{ hero:400, text:500 } },
       lineFont:{ sub:"text" },          // Italiana draws "40" like "ıo", so the age line uses the text font
-      colors: watercolorColors
+      colors:{ primary:"#3E1F1A", accent:"#7A2E24", secondary:"#4E2A24" }
+    },
+    "bd-glam": {
+      category:"birthday", he:"ערב זוהר", en:"Glam Night", status:"ready", dark:true,
+      blurb:"כחול לילה, שמפניה וזהב, למסיבה ערב אלגנטית",
+      backgrounds:["bd-glam-cheers","bd-glam-sparkle"],
+      fonts:{ he:{ hero:"Bellefair", text:"Assistant" }, en:{ hero:"Bodoni Moda", text:"Cormorant Garamond" } },
+      weights:{ he:{ hero:400, text:400 }, en:{ hero:400, text:500 } },
+      lineFont:{ sub:"text" },
+      colors:{ primary:"#F7EEDC", accent:"#E2BE78", secondary:"#D8CCB4" }
     },
     "bd-kids": {
-      category:"birthday", he:"לילדים", en:"Kids", status:"soon",
-      blurb:"צבעוני ושמח, לימי הולדת של ילדים", backgrounds:[]
+      category:"birthday", he:"לילדים", en:"Kids", status:"ready",
+      blurb:"צבעי מים שמחים, קרקס וכדורים פורחים",
+      backgrounds:["bd-kids-circus","bd-kids-balloons"],
+      fonts:{ he:{ hero:"Secular One", text:"Rubik" }, en:{ hero:"Secular One", text:"Rubik" } },
+      weights:{ he:{ hero:400, text:400 }, en:{ hero:400, text:400 } },
+      lineFont:{ sub:"text" },          // Secular One is taller than its line box, so the age line uses Rubik
+      colors:{ primary:"#1E3550", accent:"#A8321F", secondary:"#2A4A66" }
     },
     "br-soft": {
-      category:"brit", he:"רך ועדין", en:"Soft", status:"demo",
-      blurb:"מים שקטים ואור רך, לברית ולבריתה",
-      backgrounds:["como","tuscany"],
+      category:"brit", he:"רך ועדין", en:"Soft", status:"ready",
+      blurb:"שמיים רכים ועננים, בתכלת לברית ובוורוד לבריתה",
+      backgrounds:["br-soft-sky-blue","br-soft-sky-pink"],
       fonts:{ he:{ hero:"Varela Round", text:"Assistant" }, en:{ hero:"Cormorant Garamond", text:"Cormorant Garamond" } },
-      weights:{ he:{ hero:400, text:400 }, en:{ hero:400, text:400 } },
-      colors: watercolorColors
+      weights:{ he:{ hero:400, text:500 }, en:{ hero:400, text:500 } },
+      colors:{ primary:"#1E3350", accent:"#2A5482", secondary:"#2E4560" }
     },
     "br-pastel": {
-      category:"brit", he:"פסטל", en:"Pastel", status:"soon",
-      blurb:"תכלת או ורוד עדין", backgrounds:[]
+      category:"brit", he:"פסטל", en:"Pastel", status:"ready",
+      blurb:"כדורים פורחים בפסטל, בתכלת או בוורוד",
+      backgrounds:["br-pastel-balloons-blue","br-pastel-balloons-pink"],
+      fonts:{ he:{ hero:"Varela Round", text:"Assistant" }, en:{ hero:"Cormorant Garamond", text:"Cormorant Garamond" } },
+      weights:{ he:{ hero:400, text:400 }, en:{ hero:400, text:500 } },
+      colors:{ primary:"#26405A", accent:"#3E6A93", secondary:"#40566C" }
+    },
+    "br-tradition": {
+      category:"brit", he:"מסורתי", en:"Traditional", status:"ready",
+      blurb:"רימונים וענפי זית בצבעי מים, חם ומסורתי",
+      backgrounds:["br-trad-pomegranate-blue","br-trad-pomegranate-pink"],
+      fonts:{ he:{ hero:"Frank Ruhl Libre", text:"David Libre" }, en:{ hero:"Cormorant Garamond", text:"Cormorant Garamond" } },
+      weights:{ he:{ hero:500, text:400 }, en:{ hero:400, text:500 } },
+      colors:{ primary:"#24364E", accent:"#3A5F86", secondary:"#3A4A5E" }
     }
   };
 
@@ -301,13 +381,20 @@ window.EG = (function(){
     "Cormorant Garamond":"'Cormorant Garamond', Georgia, serif",
     "Cinzel":"'Cinzel', Georgia, serif",
     "Italiana":"'Italiana', Georgia, serif",
-    "Pinyon Script":"'Pinyon Script', cursive"
+    "Pinyon Script":"'Pinyon Script', cursive",
+    "David Libre":"'David Libre', 'Frank Ruhl Libre', Georgia, serif",
+    "Heebo":"'Heebo', Arial, sans-serif",
+    "Rubik":"'Rubik', Arial, sans-serif",
+    "Suez One":"'Suez One', 'Frank Ruhl Libre', Georgia, serif",
+    "Secular One":"'Secular One', 'Rubik', Arial, sans-serif",
+    "Bodoni Moda":"'Bodoni Moda', Georgia, serif"
   };
   const googleFonts = [
     "Bellefair", "Frank+Ruhl+Libre:wght@300;400;500;700", "Bona+Nova:ital,wght@0,400;0,700;1,400",
     "Assistant:wght@400;500;600;700", "Varela+Round", "Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400",
-    "Cinzel:wght@400;500", "Italiana", "Pinyon+Script"
+    "Cinzel:wght@400;500", "Italiana", "Pinyon+Script",
+    "David+Libre:wght@400;500;700", "Heebo:wght@400;500", "Rubik:wght@400;500", "Suez+One", "Secular+One", "Bodoni+Moda:wght@400;500"
   ];
 
-  return { backgrounds, categories, styles, lines, gap, fontStacks, googleFonts, version:"2026-10-11" };
+  return { backgrounds, categories, styles, lines, gap, fontStacks, googleFonts, version:"2026-11-29" };
 })();
